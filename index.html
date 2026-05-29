@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇫🇷 法语专四综合复习站 · Stella</title>
+<style>
+:root{
+  --blue:#0055A4;--red:#EF4135;--gold:#E8A000;
+  --blue2:#1971c2;--blue-l:#dbeafe;--blue-ll:#eff6ff;
+  --green:#16a34a;--green-l:#dcfce7;
+  --red-l:#fee2e2;--yellow-l:#fef3c7;--purple:#7c3aed;--purple-l:#ede9fe;
+  --gray:#6b7280;--gray-l:#f3f4f6;--text:#1e293b;--border:#e2e8f0;
+  --card:#fff;--bg:#f1f5f9;--shadow:0 2px 10px rgba(0,0,0,.08);--r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','PingFang SC',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── HEADER ── */
+.site-header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:24px 20px 18px;text-align:center}
+.site-header h1{font-size:1.6rem;font-weight:800;letter-spacing:-.5px}
+.site-header p{font-size:.9rem;opacity:.85;margin-top:4px}
+
+/* ── NAV ── */
+nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;padding:0 12px}
+.nav-btn{flex-shrink:0;padding:13px 16px;border:none;background:none;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--gray);border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;font-family:inherit}
+.nav-btn:hover{color:var(--blue)}
+.nav-btn.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* ── PAGES ── */
+.page{display:none;max-width:900px;margin:0 auto;padding:22px 16px 60px}
+.page.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ── SECTION HERO ── */
+.s-hero{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-radius:var(--r);padding:18px 22px;margin-bottom:18px}
+.s-hero h2{font-size:1.2rem;font-weight:800}
+.s-hero p{font-size:.85rem;opacity:.85;margin-top:3px}
+
+/* ── NOTES ── */
+.rule-box{background:var(--blue-ll);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:13px 16px;margin:12px 0;font-size:.9rem;line-height:1.75}
+.rule-box.green{background:var(--green-l);border-color:var(--green)}
+.rule-box.yellow{background:var(--yellow-l);border-color:var(--gold)}
+.rule-box.red{background:var(--red-l);border-color:var(--red)}
+.rule-box strong{display:block;margin-bottom:4px;font-size:.95rem}
+.example-row{background:var(--blue-ll);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:.9rem}
+.fr{font-style:italic;color:#1e40af}
+.zh{color:var(--gray);font-size:.84rem;margin-top:2px}
+
+table.note-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0}
+.note-tbl th{background:var(--blue-l);color:var(--blue);padding:8px 12px;text-align:left;font-weight:700;border-bottom:2px solid var(--blue-l)}
+.note-tbl td{padding:8px 12px;border-bottom:1px solid var(--border);line-height:1.6}
+.note-tbl tr:last-child td{border-bottom:none}
+.note-tbl tr:hover td{background:var(--gray-l)}
+
+.topic-sep{font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);padding:6px 0 2px;margin:22px 0 8px;border-bottom:1px solid var(--border)}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.72rem;font-weight:700}
+.badge-subj{background:var(--purple-l);color:var(--purple)}
+.badge-ind{background:var(--green-l);color:var(--green)}
+.badge-cond{background:var(--yellow-l);color:var(--gold)}
+.badge-inf{background:var(--blue-l);color:var(--blue)}
+
+/* ── DASHBOARD ── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--shadow)}
+.stat-num{font-size:2rem;font-weight:800;line-height:1}
+.stat-lbl{font-size:.75rem;color:var(--gray);margin-top:3px}
+.dash-progress{background:var(--gray-l);border-radius:99px;height:8px;overflow:hidden;margin-top:6px}
+.dash-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .5s}
+
+/* ── QUIZ ── */
+.quiz-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filter-btn{padding:6px 14px;border:2px solid var(--border);border-radius:20px;background:#fff;cursor:pointer;font-size:.8rem;font-weight:600;color:var(--gray);transition:all .2s;font-family:inherit}
+.filter-btn:hover,.filter-btn.active{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+
+.q-progress-wrap{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.q-prog-bar{flex:1;background:var(--border);border-radius:99px;height:7px;overflow:hidden}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .4s}
+.q-prog-lbl{font-size:.82rem;color:var(--gray);white-space:nowrap}
+
+.question-card{background:#fff;border:2px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:0}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.q-tag{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--blue-l);color:var(--blue)}
+.q-num{font-size:.82rem;color:var(--gray)}
+.q-text{font-size:1rem;line-height:1.7;margin-bottom:18px;font-weight:500}
+.q-blank{display:inline-block;min-width:72px;border-bottom:2px solid var(--blue);text-align:center;color:var(--blue);font-weight:700}
+
+.opts-grid{display:grid;gap:9px}
+.opt-btn{display:flex;align-items:center;gap:10px;padding:11px 16px;border:2px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:.92rem;text-align:left;transition:all .15s;color:var(--text);line-height:1.45;font-family:inherit}
+.opt-btn:hover:not(:disabled){border-color:var(--blue);background:var(--blue-ll)}
+.opt-letter{width:26px;height:26px;border-radius:50%;background:var(--gray-l);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0}
+.opt-btn.correct{border-color:var(--green);background:var(--green-l)}
+.opt-btn.correct .opt-letter{background:var(--green);color:#fff}
+.opt-btn.wrong{border-color:var(--red);background:var(--red-l)}
+.opt-btn.wrong .opt-letter{background:var(--red);color:#fff}
+
+.q-feedback{margin-top:16px;padding:13px 15px;border-radius:9px;font-size:.88rem;line-height:1.7;display:none}
+.q-feedback.show{display:block}
+.q-feedback.fb-ok{background:var(--green-l);border:1px solid #bbf7d0;color:#15803d}
+.q-feedback.fb-err{background:var(--red-l);border:1px solid #fecaca;color:#b91c1c}
+
+.q-actions{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.btn-next{padding:10px 24px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer;display:none;font-family:inherit;transition:background .2s}
+.btn-next:hover{background:var(--blue2)}
+.btn-next.show{display:inline-block}
+.btn-skip{padding:10px 16px;background:none;border:1px solid var(--border);border-radius:8px;font-size:.85rem;color:var(--gray);cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-skip:hover{background:var(--gray-l)}
+
+/* ── RESULT ── */
+#result-panel{display:none;text-align:center;padding:30px 20px}
+#result-panel.show{display:block}
+.result-circle{width:110px;height:110px;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.r-score{font-size:2rem;line-height:1}
+.r-total{font-size:.82rem;opacity:.8;margin-top:2px}
+.r-title{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+.r-sub{color:var(--gray);margin-bottom:22px;font-size:.92rem}
+.btn-retry{padding:11px 28px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer;font-family:inherit;margin-right:10px;transition:background .2s}
+.btn-retry:hover{background:var(--blue2)}
+.btn-sec{padding:11px 20px;background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-sec:hover{background:var(--blue-ll)}
+
+/* ── ERROR BOOK ── */
+.err-item{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;border-left:4px solid var(--red)}
+.err-item .err-q{font-size:.92rem;line-height:1.6;margin-bottom:8px;font-weight:500}
+.err-item .err-ans{font-size:.85rem;color:var(--green);margin-bottom:4px}
+.err-item .err-exp{font-size:.83rem;color:var(--gray);line-height:1.6}
+.err-topic-group{margin-bottom:24px}
+.err-topic-title{font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--blue-l)}
+.err-empty{text-align:center;padding:50px 20px;color:var(--gray)}
+.err-count-badge{background:var(--red-l);color:var(--red);font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:8px}
+.btn-clear-err{display:block;margin:16px auto 0;padding:8px 18px;background:none;border:1px solid var(--border);border-radius:8px;color:var(--gray);font-size:.84rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-clear-err:hover{border-color:var(--red);color:var(--red)}
+
+/* ── HISTORY ── */
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
+.hist-date{font-size:.8rem;color:var(--gray);margin-bottom:3px}
+.hist-score{font-weight:600;font-size:.95rem}
+.hist-pct{padding:5px 14px;border-radius:99px;font-weight:700;font-size:.88rem}
+.pct-s{background:var(--green-l);color:var(--green)}
+.pct-b{background:var(--blue-l);color:var(--blue)}
+.pct-c{background:var(--yellow-l);color:var(--gold)}
+.pct-d{background:var(--red-l);color:var(--red)}
+.btn-clr-hist{display:block;margin:12px auto 0;padding:8px 18px;background:none;border:1px solid var(--border);border-radius:8px;color:var(--gray);font-size:.84rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-clr-hist:hover{border-color:var(--red);color:var(--red)}
+.hist-empty{text-align:center;padding:50px 20px;color:var(--gray)}
+
+/* ── NOTE TOPIC TOGGLE ── */
+.topic-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 16px;background:var(--blue-ll);border-radius:9px;margin-bottom:4px;font-weight:700;font-size:.92rem;color:var(--blue);user-select:none;border:1px solid var(--blue-l)}
+.topic-toggle:hover{background:var(--blue-l)}
+.toggle-arrow{transition:transform .2s;font-size:.8rem}
+.topic-toggle.open .toggle-arrow{transform:rotate(180deg)}
+.topic-body{display:none;padding:4px 0 8px}
+.topic-body.open{display:block}
+
+@media(max-width:500px){
+  .site-header h1{font-size:1.3rem}
+  .nav-btn{font-size:.75rem;padding:12px 10px}
+  .question-card{padding:16px}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <h1>🇫🇷 法语专四综合复习站</h1>
+  <p>语法笔记 · 练习题 · 错题本 · 答题记录 | Stella 备考专用</p>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="goTab('home')">🏠 首页</button>
+    <button class="nav-btn" onclick="goTab('notes')">📖 语法笔记</button>
+    <button class="nav-btn" onclick="goTab('quiz')">✏️ 练习题</button>
+    <button class="nav-btn" onclick="goTab('errors')">📕 错题本</button>
+    <button class="nav-btn" onclick="goTab('history')">📊 答题记录</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ HOME ═══════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="s-hero" style="margin-top:8px">
+    <h2>欢迎回来，Stella 💪</h2>
+    <p>涵盖 9 大语法专题 · 93 道练习题 · 错题自动归档 · 考前冲刺专用</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" id="dash-total" style="color:var(--blue)">93</div>
+      <div class="stat-lbl">练习题总数</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="dash-sessions" style="color:var(--purple)">0</div>
+      <div class="stat-lbl">练习次数</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="dash-errors" style="color:var(--red)">0</div>
+      <div class="stat-lbl">错题数</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="dash-bestpct" style="color:var(--green)">—</div>
+      <div class="stat-lbl">最高得分</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">📚 专题地图</div>
+    <table class="note-tbl">
+      <thead><tr><th>专题</th><th>题数</th><th>重要度</th></tr></thead>
+      <tbody>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">关系代词 dont / duquel</td><td>10</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">ce qui / ce que / celui qui</td><td>10</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">Passé Simple 简单过去时</td><td>10</td><td>⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">Subjonctif 虚拟式触发</td><td>10</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">quelque / quel que / quoi que</td><td>11</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">Si 条件句三型 + comme si</td><td>8</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">🆕 结果/时间/条件连词</td><td>12</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">形容词配合 tout / 颜色 / cher</td><td>12</td><td>⭐⭐⭐⭐</td></tr>
+        <tr><td onclick="goTab('quiz')" style="cursor:pointer;color:var(--blue);font-weight:600">过去分词配合</td><td>10</td><td>⭐⭐⭐⭐⭐</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">⚡ 高危易错点速查</div>
+    <div class="rule-box red"><strong>🚫 si 从句永远不用条件式！</strong>❌ Si j'aurais → ✅ Si j'avais</div>
+    <div class="rule-box yellow"><strong>⚠️ après que + 直陈式 / avant que + 虚拟式</strong>après que 后面用 indicatif（常考陷阱）</div>
+    <div class="rule-box green"><strong>✅ au cas où 永远接条件式</strong>au cas où il viendrait（不是 vient / vienne）</div>
+    <div class="rule-box"><strong>💡 si bien que / de sorte que = 结果 → + indicatif</strong>pour que / de sorte que（目的）→ + subjonctif</div>
+    <div class="rule-box yellow"><strong>⚠️ quelque + 形容词 + que → quelque 永远不变！</strong>Quelque intelligents qu'ils soient（不加 s）</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ NOTES ═══════════════════════════════════ -->
+<div class="page" id="page-notes">
+  <div class="s-hero" style="margin-top:8px"><h2>📖 语法笔记</h2><p>点击各专题展开详细规则和例句</p></div>
+
+  <!-- A: dont vs duquel -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🔵 关系代词：dont vs duquel/de laquelle <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <div class="rule-box"><strong>核心口诀：dont 前面不能再跟介词！</strong>动词/形容词直接搭配 de → 用 dont；复合介词中的 de → 用 duquel 系列</div>
+      <table class="note-tbl">
+        <thead><tr><th>结构</th><th>用 dont</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td>parler de qch</td><td>✅ dont</td><td>le livre <b>dont</b> il parle</td></tr>
+          <tr><td>avoir besoin de</td><td>✅ dont</td><td>le stylo <b>dont</b> j'ai besoin</td></tr>
+          <tr><td>se souvenir de</td><td>✅ dont</td><td>le jour <b>dont</b> je me souviens</td></tr>
+          <tr><td>être fier de</td><td>✅ dont</td><td>le fils <b>dont</b> elle est fière</td></tr>
+          <tr><td>possession（的）</td><td>✅ dont</td><td>l'ami <b>dont</b> le père est médecin</td></tr>
+        </tbody>
+      </table>
+      <table class="note-tbl" style="margin-top:14px">
+        <thead><tr><th>复合介词</th><th>用 duquel/de laquelle</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td>près de（阴性）</td><td>de laquelle</td><td>la fenêtre <b>près de laquelle</b> il est assis</td></tr>
+          <tr><td>à côté de（阳性单）</td><td>duquel</td><td>le bureau <b>à côté duquel</b> je travaille</td></tr>
+          <tr><td>au milieu de（阴性）</td><td>de laquelle</td><td>la forêt <b>au milieu de laquelle</b> coule une rivière</td></tr>
+          <tr><td>au pied de（阴性复）</td><td>desquelles</td><td>les Alpes <b>au pied desquelles</b> se trouve le village</td></tr>
+          <tr><td>loin de（阳性单）</td><td>duquel</td><td>le pays <b>loin duquel</b> il s'ennuie</td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box" style="margin-top:12px"><strong>duquel 变形对照：</strong>阳单 duquel · 阴单 de laquelle · 阳复 desquels · 阴复 desquelles</div>
+    </div>
+  </div>
+
+  <!-- B: ce qui / ce que -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🟢 ce qui / ce que / ce dont / celui qui / celui que <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <table class="note-tbl">
+        <thead><tr><th>形式</th><th>功能</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>ce qui</b></td><td>从句<b>主语</b>（缺主语）+ 抽象/未知</td><td><i>Ce qui m'intéresse, c'est la musique.</i></td></tr>
+          <tr><td><b>ce que</b></td><td>从句<b>宾语</b>（缺宾语）+ 抽象/未知</td><td><i>Dis-moi ce que tu veux.</i></td></tr>
+          <tr><td><b>ce dont</b></td><td>de 支配的成分 + 抽象</td><td><i>C'est ce dont j'ai besoin.</i></td></tr>
+          <tr><td><b>celui qui</b></td><td>从句主语 + 特定的<b>人/物</b></td><td><i>Celui qui travaille réussira.</i></td></tr>
+          <tr><td><b>celui que</b></td><td>从句宾语 + 特定的<b>人/物</b></td><td><i>C'est celui que je préfère.</i></td></tr>
+          <tr><td><b>celle qui/que</b></td><td>阴性单数</td><td><i>Celle qui chante est ma sœur.</i></td></tr>
+          <tr><td><b>ceux qui/que</b></td><td>阳性复数</td><td><i>Ceux qui arrivent en retard…</i></td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box yellow"><strong>快速判断：</strong>1) 看从句缺主语还是宾语 → 主语 qui，宾语 que；2) 指代抽象/未知 → ce；指代具体人物 → celui/celle/ceux</div>
+    </div>
+  </div>
+
+  <!-- C: Passé Simple -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🟣 Passé Simple 简单过去时 <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <div class="rule-box"><strong>使用场景：</strong>文学作品、历史叙述、传记、童话。书面语专用，口语用 passé composé 替代。</div>
+      <table class="note-tbl">
+        <thead><tr><th>类型</th><th>词尾</th><th>代表动词</th></tr></thead>
+        <tbody>
+          <tr><td>-ER 第一组</td><td>-ai, -as, -a, -âmes, -âtes, -èrent</td><td>parler → parla</td></tr>
+          <tr><td>-IR/-RE 类A（-is）</td><td>-is, -is, -it, -îmes, -îtes, -irent</td><td>partir, faire, prendre, dire, voir</td></tr>
+          <tr><td>-IR/-OIR 类B（-us）</td><td>-us, -us, -ut, -ûmes, -ûtes, -urent</td><td>avoir→eut, être→fut, savoir→sut, pouvoir→put</td></tr>
+          <tr><td>venir 系列（类C）</td><td>-ins, -ins, -int, -înmes, -întes, -inrent</td><td>venir→vint, tenir→tint, devenir→devint</td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box green"><strong>高频不规则：</strong>naître→naquit · mourir→mourut · s'asseoir→s'assit · naître→naquirent · vivre→vécut · croire→crut · lire→lut · boire→but</div>
+    </div>
+  </div>
+
+  <!-- D: Subjonctif -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🔴 Subjonctif 虚拟式触发条件 <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <table class="note-tbl">
+        <thead><tr><th>类别</th><th>连词/结构</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>让步</td><td>bien que, quoique, quoi que, quel(le)(s) que, quelque…que</td><td><i>Bien qu'il <b>pleuve</b>, il sort.</i></td></tr>
+          <tr><td>目的</td><td>pour que, afin que, de façon que</td><td><i>Je parle lentement pour qu'on me <b>comprenne</b>.</i></td></tr>
+          <tr><td>时间</td><td>avant que, jusqu'à ce que, en attendant que</td><td><i>Attends avant qu'il ne <b>parte</b>.</i></td></tr>
+          <tr><td>条件</td><td>à condition que, pourvu que, à moins que</td><td><i>Pourvu qu'il <b>vienne</b>!</i></td></tr>
+          <tr><td>否定</td><td>sans que</td><td><i>Il est parti sans que je le <b>sache</b>.</i></td></tr>
+          <tr><td>动词触发</td><td>souhaiter/vouloir/regretter/craindre que</td><td><i>Je souhaite que tu <b>réussisses</b>.</i></td></tr>
+          <tr><td>最高级先行词</td><td>le seul/premier/dernier qui, le plus…que</td><td><i>C'est le plus beau film que j'<b>aie</b> vu.</i></td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box red"><strong>⚠️ 高频陷阱：après que + INDICATIF（直陈式），不是 subjonctif！</strong></div>
+    </div>
+  </div>
+
+  <!-- E: quelque/quel que -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🟡 quelque / quel que / quoi que 三大结构 <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <table class="note-tbl">
+        <thead><tr><th>结构</th><th>后接</th><th>变化</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td><b>quel(le)(s) que + être + subj</b></td><td>动词 soit/soient</td><td>与<b>主语</b>性数配合</td><td>Quelle que soit la raison…</td></tr>
+          <tr><td><b>quelque + adj + que + subj</b></td><td>形容词</td><td><b>永远不变（副词）</b></td><td>Quelque intelligent qu'il soit…</td></tr>
+          <tr><td><b>quelque(s) + N + que + subj</b></td><td>名词</td><td>与<b>名词</b>单复配合</td><td>Quelques efforts que vous fassiez…</td></tr>
+          <tr><td><b>quoique（一词）+ subj</b></td><td>形容词/句子</td><td>= bien que（虽然）</td><td>Quoique fatigué, il continue.</td></tr>
+          <tr><td><b>quoi que（两词）+ subj</b></td><td>句子（quoi做宾）</td><td>= 无论什么</td><td>Quoi qu'il fasse…</td></tr>
+          <tr><td><b>quelque + 数字</b></td><td>数字</td><td>不变，≈ environ</td><td>quelque 300 km</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- F: Si conditions -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🟠 Si 条件句三型 + comme si + au cas où <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <table class="note-tbl">
+        <thead><tr><th>类型</th><th>Si 从句</th><th>主句</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td>类型 1（可能）</td><td>présent</td><td>futur / présent / impératif</td><td>Si tu viens, je serai là.</td></tr>
+          <tr><td>类型 2（现在假设）</td><td>imparfait</td><td>conditionnel présent</td><td>Si j'étais riche, je voyagerais.</td></tr>
+          <tr><td>类型 3（过去假设）</td><td>plus-que-parfait</td><td>conditionnel passé</td><td>Si j'avais su, je serais venu.</td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box red"><strong>⚠️ si 从句绝对禁止用条件式！</strong>❌ Si j'aurais → ✅ Si j'avais</div>
+      <table class="note-tbl" style="margin-top:12px">
+        <thead><tr><th>结构</th><th>规则</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>comme si（好像）</td><td>主句现在 → comme si + imparfait<br>主句过去 → comme si + plus-que-parfait</td><td>Il parle comme s'il savait tout.</td></tr>
+          <tr><td>au cas où（以防）</td><td>永远接 conditionnel</td><td>Au cas où il viendrait…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- G: NEW CONNECTORS -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">🆕 结果/时间/条件连词：si bien que · de sorte que · à condition que · aussitôt que… <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <div class="rule-box"><strong>📌 结果连词（表示导致的结果）→ + indicatif</strong></div>
+      <table class="note-tbl">
+        <thead><tr><th>连词</th><th>语气</th><th>含义</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>si bien que</b></td><td><span class="badge badge-ind">indicatif</span></td><td>因此，以至于（结果）</td><td><i>Il a travaillé dur, si bien qu'il a réussi.</i>（他努力工作，因此成功了）</td></tr>
+          <tr><td><b>de sorte que</b>（结果）</td><td><span class="badge badge-ind">indicatif</span></td><td>以至于（结果已发生）</td><td><i>Il parlait vite, de sorte que personne ne comprenait.</i></td></tr>
+          <tr><td><b>de sorte que</b>（目的）</td><td><span class="badge badge-subj">subjonctif</span></td><td>为了（目的未实现）</td><td><i>Parle lentement, de sorte que tout le monde comprenne.</i></td></tr>
+          <tr><td><b>de façon que / de manière que</b></td><td>同 de sorte que</td><td>结果→ind，目的→subj</td><td><i>Il a tout expliqué de façon que chacun comprît.</i></td></tr>
+          <tr><td><b>tant…que</b></td><td><span class="badge badge-ind">indicatif</span></td><td>如此…以至于</td><td><i>Il criait tant qu'on l'entendait de loin.</i></td></tr>
+          <tr><td><b>tellement…que</b></td><td><span class="badge badge-ind">indicatif</span></td><td>如此…以至于</td><td><i>Elle était tellement fatiguée qu'elle s'endormit.</i></td></tr>
+        </tbody>
+      </table>
+
+      <div class="rule-box yellow" style="margin-top:18px"><strong>📌 时间连词（表示时间关系）→ + indicatif（大部分）</strong></div>
+      <table class="note-tbl">
+        <thead><tr><th>连词</th><th>含义</th><th>时态搭配</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>aussitôt que</b></td><td>一…就（立刻）</td><td>主句将来 → 从句 futur antérieur<br>主句过去 → 从句 PC/PS</td><td><i>Aussitôt qu'il sera arrivé, appelle-moi.</i></td></tr>
+          <tr><td><b>dès que</b></td><td>一…就（从…起）</td><td>同 aussitôt que</td><td><i>Dès qu'il a fini, il est parti.</i></td></tr>
+          <tr><td><b>lorsque / quand</b></td><td>当…时</td><td>主句将来 → 从句 futur（不用 présent！）</td><td><i>Quand tu arriveras, appelle-moi.</i></td></tr>
+          <tr><td><b>tant que</b></td><td>只要（在…期间）</td><td>+ indicatif</td><td><i>Tant qu'il y a de la vie, il y a de l'espoir.</i></td></tr>
+          <tr><td><b>pendant que</b></td><td>在…的同时</td><td>+ indicatif（表同时）</td><td><i>Pendant qu'il dormait, elle lisait.</i></td></tr>
+          <tr><td><b>avant que</b></td><td>在…之前</td><td>+ subjonctif（⚠️）</td><td><i>Pars avant qu'il ne revienne.</i></td></tr>
+          <tr><td><b>jusqu'à ce que</b></td><td>直到…为止</td><td>+ subjonctif（⚠️）</td><td><i>Reste jusqu'à ce qu'il arrive.</i></td></tr>
+          <tr><td><b>après que</b></td><td>在…之后</td><td>+ indicatif（⚠️ 陷阱！）</td><td><i>Après qu'il est parti, j'ai pleuré.</i></td></tr>
+        </tbody>
+      </table>
+
+      <div class="rule-box green" style="margin-top:18px"><strong>📌 条件连词</strong></div>
+      <table class="note-tbl">
+        <thead><tr><th>连词</th><th>语气</th><th>含义</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>à condition que</b></td><td><span class="badge badge-subj">subjonctif</span></td><td>只要…，前提是…</td><td><i>Je viendrai à condition que tu m'invites.</i>（只要你邀请我）</td></tr>
+          <tr><td><b>pourvu que</b></td><td><span class="badge badge-subj">subjonctif</span></td><td>只要…（祈愿）/ 但愿</td><td><i>Pourvu qu'il réussisse!</i>（但愿他成功）</td></tr>
+          <tr><td><b>à moins que</b></td><td><span class="badge badge-subj">subjonctif</span></td><td>除非…</td><td><i>Je sortirai à moins qu'il ne pleuve.</i></td></tr>
+          <tr><td><b>en admettant que</b></td><td><span class="badge badge-subj">subjonctif</span></td><td>假定…</td><td><i>En admettant qu'il ait raison…</i></td></tr>
+          <tr><td><b>au cas où</b></td><td><span class="badge badge-cond">conditionnel</span></td><td>以防万一</td><td><i>Au cas où il viendrait, prévenez-moi.</i></td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box red" style="margin-top:10px">
+        <strong>🔑 结果 vs 目的区分（de sorte que）：</strong><br>
+        结果（已发生）→ <b>de sorte que + indicatif</b>：Il a crié, de sorte que tout le monde l'a entendu.<br>
+        目的（希望发生）→ <b>de sorte que + subjonctif</b>：Crie plus fort, de sorte que tout le monde t'entende.
+      </div>
+    </div>
+  </div>
+
+  <!-- H: 形容词 -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">⭐ 形容词特殊配合：tout / 颜色 / cher / fort / faux <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <table class="note-tbl">
+        <thead><tr><th>情况</th><th>规则</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>tout（副词）+ 阳性/阴性元音</td><td>不配合</td><td>Il est <b>tout</b> content. Elle est <b>tout</b> heureuse.</td></tr>
+          <tr><td>tout（副词）+ 阴性辅音</td><td>变 toute/toutes</td><td>Elle est <b>toute</b> surprise. Elles sont <b>toutes</b> contentes.</td></tr>
+          <tr><td>复合颜色形容词</td><td>永远不配合</td><td>des yeux <b>bleu clair</b>（不加 s）</td></tr>
+          <tr><td>名词充当颜色</td><td>永远不配合</td><td>des chaussures <b>marron</b>（不加 s）</td></tr>
+          <tr><td>cher（副词）</td><td>不配合</td><td>Ces robes coûtent <b>cher</b>.</td></tr>
+          <tr><td>fort / faux（副词）</td><td>不配合</td><td>Elle parle <b>fort</b>. Elles chantent <b>faux</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- I: 过去分词配合 -->
+  <div class="topic-toggle" onclick="toggleTopic(this)">✅ 过去分词配合规则（Accord du participe passé） <span class="toggle-arrow">▼</span></div>
+  <div class="topic-body">
+    <div class="card">
+      <table class="note-tbl">
+        <thead><tr><th>情况</th><th>规则</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>être 作助动词</td><td>与<b>主语</b>性数配合</td><td>Elle est <b>allée</b>. Ils sont <b>partis</b>.</td></tr>
+          <tr><td>avoir + COD 前置</td><td>与<b>前置 COD</b> 配合</td><td>Les pommes que j'ai <b>achetées</b>.</td></tr>
+          <tr><td>avoir + COD 后置</td><td>不配合</td><td>J'ai acheté <b>des pommes</b>.</td></tr>
+          <tr><td>代动词，se = COD</td><td>与 se（= 主语）配合</td><td>Elle s'est <b>lavée</b>.</td></tr>
+          <tr><td>代动词，se = COI（有直宾）</td><td>不配合</td><td>Elle s'est <b>lavé</b> les mains.</td></tr>
+          <tr><td>faire + inf.</td><td>永远不配合</td><td>Les enfants qu'elle a fait <b>venir</b>.</td></tr>
+          <tr><td>相互代动词 se = COI</td><td>不配合</td><td>Ils se sont <b>parlé</b>.（se = l'un à l'autre）</td></tr>
+        </tbody>
+      </table>
+      <div class="rule-box yellow"><strong>⚠️ 代动词关键：分析 se 是 COD 还是 COI！</strong>有直接宾语在后 → se = COI → 不配合</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ QUIZ ═══════════════════════════════════ -->
+<div class="page" id="page-quiz">
+  <div class="s-hero" style="margin-top:8px"><h2>✏️ 练习题</h2><p>按专题筛选，答错自动进错题本</p></div>
+  <div class="quiz-filters" id="quiz-filters"></div>
+  <div id="quiz-area">
+    <div class="q-progress-wrap">
+      <div class="q-prog-bar"><div class="q-prog-fill" id="q-prog-fill" style="width:0%"></div></div>
+      <span class="q-prog-lbl" id="q-prog-lbl">0 / 0</span>
+    </div>
+    <div class="question-card" id="question-card">
+      <div class="q-meta"><span class="q-tag" id="q-tag-lbl">—</span><span class="q-num" id="q-num-lbl">第 1 题</span></div>
+      <div class="q-text" id="q-text">loading…</div>
+      <div class="opts-grid" id="q-opts"></div>
+      <div class="q-feedback" id="q-feedback"></div>
+      <div class="q-actions">
+        <button class="btn-skip" onclick="skipQ()">跳过</button>
+        <button class="btn-next" id="btn-next" onclick="nextQ()">下一题 →</button>
+      </div>
+    </div>
+  </div>
+  <div id="result-panel" class="card">
+    <div class="result-circle" id="result-circle"><span class="r-score" id="r-score">0</span><span class="r-total" id="r-total">/ 0</span></div>
+    <div class="r-title" id="r-title"></div>
+    <div class="r-sub" id="r-sub"></div>
+    <div>
+      <button class="btn-retry" onclick="startQuiz()">🔄 重新练习</button>
+      <button class="btn-sec" onclick="goTab('errors')">查看错题本</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ ERRORS ═══════════════════════════════════ -->
+<div class="page" id="page-errors">
+  <div class="s-hero" style="margin-top:8px"><h2>📕 错题本</h2><p>答错的题自动归档到这里，考前重点复习</p></div>
+  <div id="error-book-content"></div>
+</div>
+
+<!-- ═══════════════════════════════════ HISTORY ═══════════════════════════════════ -->
+<div class="page" id="page-history">
+  <div class="s-hero" style="margin-top:8px"><h2>📊 答题记录</h2><p>每次练习的成绩自动保存</p></div>
+  <div class="card"><div id="history-list"></div></div>
+</div>
+
+<script>
+// ═══════════════ QUESTIONS DATA ═══════════════
+const QUESTIONS = [
+// ── A: dont / duquel ──
+{id:'A01',topic:'dont/duquel',tag:'关系代词',text:"C'est le livre ______ j'ai besoin pour mon examen.",opts:["duquel","dont","de qui","lequel"],ans:1,exp:"「avoir besoin <b>de</b> qch」动词直接搭配 de，用 <b>dont</b>。dont 替代「de ce livre」。"},
+{id:'A02',topic:'dont/duquel',tag:'关系代词',text:"La ville, près ______ il habite, est très animée.",opts:["dont","duquel","de laquelle","laquelle"],ans:2,exp:"「près de」是复合介词，dont 不能紧跟介词后；先行词 la ville 阴性 → <b>de laquelle</b>。"},
+{id:'A03',topic:'dont/duquel',tag:'关系代词',text:"C'est un problème ______ tout le monde parle.",opts:["duquel","de lequel","dont","que"],ans:2,exp:"「parler <b>de</b> qch」动词直接搭配 de，无复合介词 → <b>dont</b>。"},
+{id:'A04',topic:'dont/duquel',tag:'关系代词',text:"La forêt, au milieu ______ coule une rivière, est magnifique.",opts:["dont","duquel","de laquelle","laquelle"],ans:2,exp:"「au milieu de」是复合介词；先行词 la forêt 阴性 → <b>de laquelle</b>。"},
+{id:'A05',topic:'dont/duquel',tag:'关系代词',text:"Voilà l'ami ______ le père est médecin.",opts:["dont","duquel","de qui","que"],ans:0,exp:"<b>dont</b> 表领属关系（……的）→ 「父亲是医生的那位朋友」，替代「de cet ami」。"},
+{id:'A06',topic:'dont/duquel',tag:'关系代词',text:"Le musée, à côté ______ se trouve un café, est fermé le lundi.",opts:["dont","duquel","de lequel","lequel"],ans:1,exp:"「à côté de」复合介词；先行词 le musée 阳性单数 → <b>duquel</b>（= de + lequel）。"},
+{id:'A07',topic:'dont/duquel',tag:'关系代词',text:"C'est quelque chose ______ je me souviens bien.",opts:["duquel","dont","que","qui"],ans:1,exp:"「se souvenir <b>de</b> qch」动词直接搭配 de → <b>dont</b>。"},
+{id:'A08',topic:'dont/duquel',tag:'关系代词',text:"Les Alpes, au pied ______ se trouve notre village, sont enneigées en hiver.",opts:["dont","duquel","desquelles","de laquelle"],ans:2,exp:"「au pied de」复合介词；先行词 les Alpes 阴性复数 → <b>desquelles</b>。"},
+{id:'A09',topic:'dont/duquel',tag:'关系代词',text:"Il y a une règle ______ il faut tenir compte.",opts:["que","dont","laquelle","de laquelle"],ans:1,exp:"「tenir compte <b>de</b> qch」动词直接搭配 de → <b>dont</b>。"},
+{id:'A10',topic:'dont/duquel',tag:'关系代词',text:"Le pont, en dessous ______ passent des bateaux, date du 18e siècle.",opts:["dont","duquel","de lequel","de laquelle"],ans:1,exp:"「en dessous de」复合介词；先行词 le pont 阳性单数 → <b>duquel</b>。"},
+
+// ── B: ce qui / ce que / celui qui ──
+{id:'B01',topic:'ce/celui',tag:'指示+关系代词',text:"Je ne comprends pas ______ il veut dire.",opts:["ce qui","ce que","celui qui","celui que"],ans:1,exp:"从句「il veut dire ___」缺宾语；指代抽象内容 → <b>ce que</b>。"},
+{id:'B02',topic:'ce/celui',tag:'指示+关系代词',text:"______ m'énerve le plus, c'est le bruit.",opts:["Ce que","Ce qui","Celui qui","Celui que"],ans:1,exp:"从句「___ m'énerve le plus」缺主语；指代抽象事物 → <b>Ce qui</b>。"},
+{id:'B03',topic:'ce/celui',tag:'指示+关系代词',text:"______ arrivera en premier recevra un prix.",opts:["Ce qui","Ce que","Celui qui","Celui que"],ans:2,exp:"指代「第一个到的人」，具体所指（人）且在从句中作主语 → <b>Celui qui</b>。"},
+{id:'B04',topic:'ce/celui',tag:'指示+关系代词',text:"Personne ne sait ______ va se passer demain.",opts:["ce que","ce qui","celui que","celui qui"],ans:1,exp:"从句「___ va se passer」缺主语；所指未知/抽象 → <b>ce qui</b>。"},
+{id:'B05',topic:'ce/celui',tag:'指示+关系代词',text:"C'est exactement ______ j'attendais depuis longtemps.",opts:["ce qui","ce que","celui qui","celui que"],ans:1,exp:"从句「j'attendais ___」缺宾语；指代抽象事物 → <b>ce que</b>。"},
+{id:'B06',topic:'ce/celui',tag:'指示+关系代词',text:"______ ne travaille pas ne mange pas.",opts:["Ce qui","Ce que","Celui qui","Celui que"],ans:2,exp:"指代「不劳动的那个人」，具体（人）且作主语 → <b>Celui qui</b>（谚语）。"},
+{id:'B07',topic:'ce/celui',tag:'指示+关系代词',text:"Parmi tous ces candidats, ______ nous avons sélectionné est très compétent.",opts:["ce qui","ce que","celui qui","celui que"],ans:3,exp:"指代「我们选出的那位候选人」（特定的人），从句中作宾语 → <b>celui que</b>。"},
+{id:'B08',topic:'ce/celui',tag:'指示+关系代词',text:"Fais ______ tu veux, mais préviens-moi.",opts:["celui qui","ce qui","celui que","ce que"],ans:3,exp:"从句「tu veux ___」缺宾语；指代抽象（你想做的事）→ <b>ce que</b>。"},
+{id:'B09',topic:'ce/celui',tag:'指示+关系代词',text:"______ est arrivé hier nous a tous surpris.",opts:["Ce que","Ce qui","Celui que","Celui qui"],ans:1,exp:"从句「___ est arrivé」缺主语；指代抽象事件 → <b>Ce qui</b>。"},
+{id:'B10',topic:'ce/celui',tag:'指示+关系代词',text:"______ elle préfère, c'est la musique classique.",opts:["Ce que","Ce qui","Celle que","Celle qui"],ans:0,exp:"从句「elle préfère ___」缺宾语；指代抽象（她喜欢的东西）→ <b>Ce que</b>。"},
+
+// ── C: Passé Simple ──
+{id:'C01',topic:'passé simple',tag:'时态',text:"Il ______ en 1814 et ______ en 1905.（传记）",opts:["naquit, mourut","est né, est mort","naissait, mourait","naquit, est mort"],ans:0,exp:"人物传记用 passé simple 叙述出生和死亡 → <b>naquit, mourut</b>。"},
+{id:'C02',topic:'passé simple',tag:'时态',text:"Le Petit Prince ______ sur une petite planète.（童话）",opts:["vivait","vécut","a vécu","avait vécu"],ans:1,exp:"童话故事叙述用 passé simple → <b>vécut</b>（vivre 类B：vécus/vécut/vécurent）。"},
+{id:'C03',topic:'passé simple',tag:'时态',text:"Elle ______ dans la chambre, ______ la fenêtre et ______ à pleurer.",opts:["entra, ouvrit, se mit","entrait, ouvrait, se mettait","est entrée, a ouvert, s'est mise","entra, ouvrit, se mettait"],ans:0,exp:"文学叙事中一连串完成的连续动作全用 passé simple → <b>entra, ouvrit, se mit</b>。"},
+{id:'C04',topic:'passé simple',tag:'时态',text:"Quand ils ______ le sommet, ils ______ un paysage magnifique.",opts:["atteignirent, découvrirent","atteignaient, découvraient","ont atteint, ont découvert","atteignirent, découvraient"],ans:0,exp:"两个接连完成的过去动作（文学叙事）→ 全用 passé simple：<b>atteignirent, découvrirent</b>。"},
+{id:'C05',topic:'passé simple',tag:'时态',text:"Victor Hugo ______ en 1802 et ______ en 1885.",opts:["naissait, mourait","est né, est mort","naquit, mourut","naquit, est mort"],ans:2,exp:"历史人物生卒年用 passé simple → <b>naquit, mourut</b>。"},
+{id:'C06',topic:'passé simple',tag:'时态',text:"Elle ______ son courage à deux mains et ______ sans se retourner.",opts:["prit, partit","prenait, partait","a pris, est partie","prit, partait"],ans:0,exp:"文学叙述中两个连续动作 → <b>prit</b>（prendre）, <b>partit</b>（partir）。"},
+{id:'C07',topic:'passé simple',tag:'时态',text:"Le roi ______ et son fils ______ roi.",opts:["mourut, devint","est mort, est devenu","mourait, devenait","mourut, devenait"],ans:0,exp:"历史叙事两个接连动作 → <b>mourut</b>（mourir）, <b>devint</b>（devenir）。"},
+{id:'C08',topic:'passé simple',tag:'时态',text:"Nous ______ tout notre possible mais en vain.（文学叙述）",opts:["faisions","avons fait","fîmes","ferions"],ans:2,exp:"书面文学叙述 → nous 形式 <b>fîmes</b>（faire 类A：fis/fit/fîmes/fîtes/firent）。"},
+{id:'C09',topic:'passé simple',tag:'时态',text:"Ils ______ la lumière et ______ que c'était fini.",opts:["virent, surent","voyaient, savaient","ont vu, ont su","virent, savaient"],ans:0,exp:"两个完成的文学叙事动作 → <b>virent</b>（voir）, <b>surent</b>（savoir）。"},
+{id:'C10',topic:'passé simple',tag:'时态',text:"Elle ______ dans la pièce, ______ autour d'elle et ______.",opts:["entra, regarda, s'assit","entrait, regardait, s'asseyait","est entrée, a regardé, s'est assise","entra, regarda, s'asseyait"],ans:0,exp:"三个连续完成动作（文学叙述）→ <b>entra, regarda, s'assit</b>（s'asseoir → s'assit）。"},
+
+// ── D: Subjonctif ──
+{id:'D01',topic:'subjonctif',tag:'虚拟式',text:"Il faut que tu ______ à l'heure demain matin.",opts:["viens","viennes","viendras","venais"],ans:1,exp:"「il faut que」触发虚拟式 → venir 虚拟式：je vienne, tu <b>viennes</b>。"},
+{id:'D02',topic:'subjonctif',tag:'虚拟式',text:"Je souhaite qu'elle ______ bientôt.",opts:["revient","reviendra","revienne","revenait"],ans:2,exp:"「souhaiter que」触发虚拟式 → revenir 虚拟式：<b>revienne</b>。"},
+{id:'D03',topic:'subjonctif',tag:'虚拟式',text:"C'est le plus beau film que j'______ jamais vu.",opts:["ai","aie","avais","aurais"],ans:1,exp:"最高级先行词触发虚拟式 → avoir 虚拟式：j'<b>aie</b>。"},
+{id:'D04',topic:'subjonctif',tag:'虚拟式',text:"Il n'y a personne qui ______ m'aider.",opts:["peut","puisse","pourra","pourrait"],ans:1,exp:"「personne qui」触发虚拟式 → pouvoir 虚拟式：<b>puisse</b>。"},
+{id:'D05',topic:'subjonctif',tag:'虚拟式',text:"Bien qu'il ______ malade, il est venu travailler.",opts:["est","soit","a été","était"],ans:1,exp:"「bien que」触发虚拟式 → être 虚拟式：<b>soit</b>。"},
+{id:'D06',topic:'subjonctif',tag:'虚拟式',text:"Je parle lentement pour qu'on me ______.",opts:["comprend","comprendra","comprenne","comprenait"],ans:2,exp:"「pour que」（目的）触发虚拟式 → comprendre 虚拟式：<b>comprenne</b>。"},
+{id:'D07',topic:'subjonctif',tag:'虚拟式',text:"Pars avant qu'il ne ______.",opts:["revient","reviendra","revienne","est revenu"],ans:2,exp:"「avant que」触发虚拟式 → revenir 虚拟式：<b>revienne</b>。"},
+{id:'D08',topic:'subjonctif',tag:'虚拟式',text:"Après qu'il ______ parti, j'ai pleuré.",opts:["soit","est","sera","ait"],ans:1,exp:"<b>après que + indicatif</b>！（高频陷阱）→ <b>est</b> parti。après que 永远不接虚拟式！"},
+{id:'D09',topic:'subjonctif',tag:'虚拟式',text:"Il est parti sans que je le ______.",opts:["sache","sais","savais","saurai"],ans:0,exp:"「sans que」触发虚拟式 → savoir 虚拟式：<b>sache</b>。"},
+{id:'D10',topic:'subjonctif',tag:'虚拟式',text:"Reste ici jusqu'à ce qu'il ______.",opts:["arrive","arrivera","est arrivé","arrivait"],ans:0,exp:"「jusqu'à ce que」触发虚拟式 → arriver 虚拟式：<b>arrive</b>。"},
+
+// ── E: quelque / quel que / quoi que ──
+{id:'E01',topic:'quelque/quel que',tag:'让步结构',text:"______ savants que nous soyons, nous avons toujours à apprendre.",opts:["Quelques","Quelque","Quels que","Quoique"],ans:1,exp:"savants = 形容词 → 结构② <b>quelque + adj + que</b>，quelque 副词<b>永远不变</b>（不加s）。"},
+{id:'E02',topic:'quelque/quel que',tag:'让步结构',text:"______ soit votre décision, nous la respecterons.",opts:["Quelque","Quel que","Quelle que","Quelques"],ans:2,exp:"后接 soit（être虚拟式）→ 结构① quel que + être；votre décision 阴性单数 → <b>Quelle que</b>。"},
+{id:'E03',topic:'quelque/quel que',tag:'让步结构',text:"______ précautions que tu prennes, il te remarquera.",opts:["Quelque","Quelques","Quelle que","Quelles que"],ans:1,exp:"précautions = 名词（复数）→ 结构③ quelque(s) + N，随名词变数 → <b>Quelques</b>。"},
+{id:'E04',topic:'quelque/quel que',tag:'让步结构',text:"______ il fasse, sa mère lui pardonne toujours.",opts:["Quoique","Bien que","Quoi qu'","Quel que"],ans:2,exp:"「无论他做什么」→ <b>Quoi que（两词）</b>，quoi 是代词做 fasse 的宾语。"},
+{id:'E05',topic:'quelque/quel que',tag:'让步结构',text:"______ fatigué, il a continué à travailler.",opts:["Quoi qu'il soit","Quoique","Quoi que","Quel que soit"],ans:1,exp:"<b>Quoique（一词）= bien que</b>，可直接接形容词省略 il soit → Quoique fatigué。"},
+{id:'E06',topic:'quelque/quel que',tag:'让步结构',text:"Nous avons parcouru ______ 300 km en deux jours.",opts:["quelques","quelque","quel que","certains"],ans:1,exp:"<b>quelque + 数字 = environ（约）</b>，quelque 副词修饰数字，永远不变。"},
+{id:'E07',topic:'quelque/quel que',tag:'让步结构',text:"______ grandes que soient ses ambitions, elles sont légitimes.",opts:["Quelques","Quelles que","Quelque","Quelles"],ans:2,exp:"grandes = 形容词 → 结构② quelque + adj，quelque 副词<b>永远不变</b>（看到复数形容词想加s是陷阱！）。"},
+{id:'E08',topic:'quelque/quel que',tag:'让步结构',text:"______ tu sois, tu es toujours le bienvenu ici.",opts:["Où que","Qui que","Quoi que","Quelque"],ans:1,exp:"<b>Qui que tu sois</b> = 无论你是谁（qui 代指人）。Où que = 无论哪里；Quoi que = 无论什么（物/事）。"},
+{id:'E09',topic:'quelque/quel que',tag:'让步结构',text:"______ que soient les difficultés, ne renoncez pas.",opts:["Quelles","Quelque","Quelques","Quel"],ans:0,exp:"后接 soient → 结构① quel que + être；les difficultés 阴性复数 → <b>Quelles</b> que soient。"},
+{id:'E10',topic:'quelque/quel que',tag:'让步结构',text:"______ talent qu'il ait, il doit encore travailler.",opts:["Quelques","Quelque","Quel que","Quoi que"],ans:1,exp:"talent = 名词（单数）→ 结构③ quelque(s) + N，N 单数 → <b>Quelque</b>。"},
+{id:'E11',topic:'quelque/quel que',tag:'让步结构',text:"Il a tout perdu, ______ il garde le sourire.",opts:["quoi que","quoique","quelque","quel que"],ans:1,exp:"<b>quoique（一词）= bien que</b>（虽然），让步连词，后接虚拟式或形容词。"},
+
+// ── F: Si conditions ──
+{id:'F01',topic:'si conditions',tag:'条件句',text:"Si j'______ riche, je ______ autour du monde.",opts:["étais / voyageais","serais / voyagerais","étais / voyagerais","suis / voyage"],ans:2,exp:"现在/将来假设（类型2）→ si + imparfait → conditionnel présent：<b>étais / voyagerais</b>。"},
+{id:'F02',topic:'si conditions',tag:'条件句',text:"Je ______ à Tokyo si j'avais accepté ce poste.",opts:["travaillais","travaillerais","aurais travaillé","avais travaillé"],ans:2,exp:"过去假设（类型3）→ si + plus-que-parfait → conditionnel passé：<b>aurais travaillé</b>。"},
+{id:'F03',topic:'si conditions',tag:'条件句',text:"Si tu ______ demain, appelle-moi.",opts:["viens","viendras","venais","viendras"],ans:0,exp:"可能实现的条件（类型1）→ si + présent → impératif/futur：<b>viens</b>。"},
+{id:'F04',topic:'si conditions',tag:'条件句',text:"Il se comporte comme s'il ______ le seul à avoir raison.",opts:["est","était","a été","sera"],ans:1,exp:"<b>comme si + imparfait</b>（主句现在时 → 现在虚假假设）→ <b>était</b>。"},
+{id:'F05',topic:'si conditions',tag:'条件句',text:"Au cas où vous ______ nous voir, appelez-nous avant.",opts:["voulez","voudrez","voudriez","vouliez"],ans:2,exp:"<b>au cas où + conditionnel</b> 永远！→ <b>voudriez</b>。"},
+{id:'F06',topic:'si conditions',tag:'条件句',text:"Quelle phrase est CORRECTE ?",opts:["Si il viendrait, je serais content.","S'il venait, je serais content.","Si il viendra, je serais content.","S'il vient, je serai été content."],ans:1,exp:"si 从句绝不用条件式！类型2：si + imparfait → conditionnel présent → <b>S'il venait, je serais content.</b>"},
+{id:'F07',topic:'si conditions',tag:'条件句',text:"Si j'______ su que tu venais, je t'______ attendu.",opts:["avais / aurais","aurais / aurais","avais / avais","étais / aurais"],ans:0,exp:"过去假设（类型3）→ si + plus-que-parfait → conditionnel passé：<b>avais su / aurais attendu</b>。"},
+{id:'F08',topic:'si conditions',tag:'条件句',text:"Elle se comporte comme si elle ______ tout connu à l'avance.",opts:["savait","avait su","sait","saurait"],ans:1,exp:"主句是过去时 → <b>comme si + plus-que-parfait</b>（过去虚假假设）→ <b>avait su</b>。"},
+
+// ── G: NEW CONNECTORS ──
+{id:'G01',topic:'connectors',tag:'结果/时间/条件连词',text:"Il a travaillé dur, ______ il a réussi son examen.",opts:["bien que","pour que","si bien que","à condition que"],ans:2,exp:"<b>si bien que + indicatif</b> = 因此，以至于（表结果）。因为努力工作，所以通过了考试。"},
+{id:'G02',topic:'connectors',tag:'结果/时间/条件连词',text:"Il parlait vite, ______ personne ne comprenait rien.",opts:["pour que","de sorte que","à condition que","bien que"],ans:1,exp:"<b>de sorte que + indicatif</b> = 以至于（结果已发生）。如果表目的则用 subjonctif。"},
+{id:'G03',topic:'connectors',tag:'结果/时间/条件连词',text:"Parle plus lentement, ______ tout le monde comprenne.",opts:["de sorte que","si bien que","parce que","puisque"],ans:0,exp:"<b>de sorte que + subjonctif</b> = 为了…（目的尚未实现）。这里是命令→目的，用 subjonctif。"},
+{id:'G04',topic:'connectors',tag:'结果/时间/条件连词',text:"Je viendrai ______ tu m'invites.",opts:["à moins que","pourvu que","à condition que","avant que"],ans:2,exp:"<b>à condition que + subjonctif</b> = 只要…，前提是…（正向条件）。"},
+{id:'G05',topic:'connectors',tag:'结果/时间/条件连词',text:"______ il sera arrivé, appelle-moi immédiatement.",opts:["Aussitôt qu'","Bien que","Pour que","À condition qu'"],ans:0,exp:"<b>aussitôt que</b> = 一…就（立刻）。主句将来时 → 从句用 futur antérieur：<b>Aussitôt qu'il sera arrivé</b>。"},
+{id:'G06',topic:'connectors',tag:'结果/时间/条件连词',text:"______ il y a de la vie, il y a de l'espoir.",opts:["Pendant que","Tant que","Jusqu'à ce que","Dès que"],ans:1,exp:"<b>tant que + indicatif</b> = 只要（在…期间）。「只要有生命，就有希望」。"},
+{id:'G07',topic:'connectors',tag:'结果/时间/条件连词',text:"______ tu arriveras, appelle-moi.",opts:["Quand","Lorsque que","Si","Pendant que"],ans:0,exp:"主句用将来时 → quand/lorsque 从句也用将来时（不用现在时！）→ <b>Quand tu arriveras</b>。"},
+{id:'G08',topic:'connectors',tag:'结果/时间/条件连词',text:"Elle était ______ fatiguée ______ elle s'endormit dans le bus.",opts:["si / que","tellement / de","si / de","tant / que"],ans:0,exp:"<b>si + adj + que</b> = 如此…以至于（结果）→ <b>si fatiguée qu'elle s'endormit</b>。"},
+{id:'G09',topic:'connectors',tag:'结果/时间/条件连词',text:"Je sortirai ______ il ne pleuve pas.",opts:["à condition qu'","à moins qu'","pour que","bien que"],ans:1,exp:"<b>à moins que + subjonctif</b> = 除非…（排除条件）→ 「我会出门，除非下雨」。"},
+{id:'G10',topic:'connectors',tag:'结果/时间/条件连词',text:"Il a pleuré ______ ses joues étaient rouges.",opts:["si bien que","tant que","tellement que","tant…que"],ans:3,exp:"<b>tant…que（tant de + N + que）</b>这里是 il a tant pleuré que。但选项里 tant…que = 如此多地…以至于 → <b>tant…que</b>。"},
+{id:'G11',topic:'connectors',tag:'结果/时间/条件连词',text:"______ tu finisses tes devoirs, tu ne pourras pas sortir.",opts:["Tant que","Pendant que","Avant que","Dès que"],ans:0,exp:"<b>tant que + indicatif</b> = 只要（在…期间）→「只要你没写完作业，就不能出去」。"},
+{id:'G12',topic:'connectors',tag:'结果/时间/条件连词',text:"Au cas où il ne ______ pas, prévenez le responsable.",opts:["vient","viendra","viendrait","vienne"],ans:2,exp:"<b>au cas où + conditionnel</b> 永远！→ <b>viendrait</b>（不是 vient/viendra/vienne）。"},
+
+// ── H: 形容词配合 ──
+{id:'H01',topic:'adjective',tag:'形容词配合',text:"Ces montres suisses coûtent très ______.",opts:["chers","chères","cher","chère"],ans:2,exp:"<b>cher 作副词时不配合</b>（coûter cher 固定搭配）→ <b>cher</b>（不变）。"},
+{id:'H02',topic:'adjective',tag:'形容词配合',text:"Elles sont ______ contentes de leur nouvelle maison.",opts:["tout","tous","toute","toutes"],ans:3,exp:"tout 副词 + 阴性<b>辅音开头</b>形容词 → 配合 → <b>toutes</b>。（contentes 以辅音 c 开头）"},
+{id:'H03',topic:'adjective',tag:'形容词配合',text:"Il est ______ heureux de vous rencontrer.",opts:["tout","toute","tous","toutes"],ans:0,exp:"tout 副词 + 阳性 → 永远不变 → <b>tout</b>。"},
+{id:'H04',topic:'adjective',tag:'形容词配合',text:"Elle est ______ heureuse de son résultat.",opts:["tout","toute","tous","toutes"],ans:0,exp:"tout 副词 + 阴性<b>元音开头</b>（heureuse 以 h 哑音开头）→ 不配合 → <b>tout</b>（= tout heureuse）。"},
+{id:'H05',topic:'adjective',tag:'形容词配合',text:"Elle chante ______.",opts:["fausse","faux","faux","fauxe"],ans:1,exp:"<b>faux 作副词时不配合</b>（chanter faux 固定搭配）→ <b>faux</b>（不变）。"},
+{id:'H06',topic:'adjective',tag:'形容词配合',text:"J'aime ses yeux ______.",opts:["bleus claires","bleu claires","bleu clair","bleus clairs"],ans:2,exp:"<b>复合颜色永远不配合</b> → <b>bleu clair</b>（不加任何词尾）。"},
+{id:'H07',topic:'adjective',tag:'形容词配合',text:"Elle parle ______ pour que tout le monde l'entende.",opts:["forte","fort","forts","fortes"],ans:1,exp:"<b>fort 作副词时不配合</b>（parler fort = 大声说）→ <b>fort</b>（不变）。"},
+{id:'H08',topic:'adjective',tag:'形容词配合',text:"Ces chaussures sont ______.",opts:["marrons","marron","marronne","marrones"],ans:1,exp:"<b>名词作颜色（marron = châtaigne 栗子）永远不配合</b> → <b>marron</b>（不变）。"},
+{id:'H09',topic:'adjective',tag:'形容词配合',text:"Elles sont ______ surprises de la nouvelle.",opts:["tout","tous","toute","toutes"],ans:3,exp:"tout 副词 + 阴性<b>辅音开头</b>（surprises 以 s 开头）→ 配合 → <b>toutes</b>。"},
+{id:'H10',topic:'adjective',tag:'形容词配合',text:"Il vend ses tableaux très ______.",opts:["chers","chères","chèrement","cher"],ans:3,exp:"<b>cher 作副词不配合</b> → <b>cher</b>。（vendre cher = 卖得贵）"},
+{id:'H11',topic:'adjective',tag:'形容词配合',text:"Elle est ______ étonnée par la nouvelle.",opts:["tout","toute","toutes","tous"],ans:0,exp:"tout 副词 + 阴性<b>元音开头</b>（étonnée 以元音 é 开头）→ 不配合 → <b>tout</b>。"},
+{id:'H12',topic:'adjective',tag:'形容词配合',text:"Des vestes ______ sont à la mode cette saison.",opts:["rouge vif","rouges vives","rouges vifs","rouge vifs"],ans:0,exp:"<b>复合颜色永远不配合</b> → <b>rouge vif</b>（无论名词性数）。"},
+
+// ── I: 过去分词配合 ──
+{id:'I01',topic:'participe passé',tag:'过去分词配合',text:"Elle s'est ______ les mains avant de manger.",opts:["lavée","lavé","lavées","lavés"],ans:1,exp:"se laver les mains：se = COI（les mains 是直宾）→ <b>不配合</b> → <b>lavé</b>。"},
+{id:'I02',topic:'participe passé',tag:'过去分词配合',text:"Les pommes que j'ai ______ sont très fraîches.",opts:["acheté","achetés","achetée","achetées"],ans:3,exp:"que = COD 前置（les pommes，阴性复数）→ 过去分词与前置COD配合 → <b>achetées</b>。"},
+{id:'I03',topic:'participe passé',tag:'过去分词配合',text:"Elle s'est ______ dans le miroir.",opts:["regardée","regardé","regardés","regardée"],ans:0,exp:"se regarder：se = COD（没有其他直宾）→ 与主语 elle（阴性单数）配合 → <b>regardée</b>。"},
+{id:'I04',topic:'participe passé',tag:'过去分词配合',text:"Les deux sœurs se sont ______ pendant des heures.",opts:["parlée","parlé","parlées","parlés"],ans:1,exp:"se parler：parler à qn → se = COI（相互对话）→ <b>不配合</b> → <b>parlé</b>。"},
+{id:'I05',topic:'participe passé',tag:'过去分词配合',text:"Les enfants qu'elle a fait ______ sont contents.",opts:["venus","venu","venues","venir"],ans:3,exp:"<b>faire + infinitif：过去分词永远不配合</b> → <b>venir</b>（不变）。"},
+{id:'I06',topic:'participe passé',tag:'过去分词配合',text:"Elle est ______ hier soir.",opts:["rentré","rentrée","rentrés","rentrées"],ans:1,exp:"rentrer 用 être 作助动词 → 与主语 elle（阴性单数）配合 → <b>rentrée</b>。"},
+{id:'I07',topic:'participe passé',tag:'过去分词配合',text:"Je lui ai ______ des fleurs.",opts:["offert","offerts","offertes","offerte"],ans:0,exp:"lui = COI（indirect），COD（des fleurs）在后置 → 过去分词<b>不配合</b> → <b>offert</b>。"},
+{id:'I08',topic:'participe passé',tag:'过去分词配合',text:"Les fleurs que je t'ai ______ sont très belles.",opts:["offert","offerts","offertes","offerte"],ans:2,exp:"que = COD 前置（les fleurs，阴性复数）→ <b>offertes</b>（配合阴性复数）。"},
+{id:'I09',topic:'participe passé',tag:'过去分词配合',text:"Elle s'est ______ de sa mère.",opts:["souvenue","souvenu","souvenus","souvenues"],ans:0,exp:"se souvenir：se = COD → 与主语 elle（阴性单数）配合 → <b>souvenue</b>。"},
+{id:'I10',topic:'participe passé',tag:'过去分词配合',text:"Ils se sont ______ à la gare.",opts:["rencontrés","rencontré","rencontrées","rencontrer"],ans:0,exp:"se rencontrer：se = COD（他们相遇）→ 与主语 ils（阳性复数）配合 → <b>rencontrés</b>。"},
+];
+
+// ═══════════════ STATE ═══════════════
+let currentFilter = 'all';
+let filteredQs = [];
+let currentIdx = 0;
+let score = 0;
+let answered = false;
+const STORAGE = {
+  history: 'stella_tfs4_history_v2',
+  errors: 'stella_tfs4_errors_v2'
+};
+
+// ═══════════════ TAB NAVIGATION ═══════════════
+function goTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const tabs = ['home','notes','quiz','errors','history'];
+  document.querySelectorAll('.nav-btn')[tabs.indexOf(name)]?.classList.add('active');
+  if (name === 'errors') renderErrorBook();
+  if (name === 'history') renderHistory();
+  if (name === 'home') updateDash();
+  if (name === 'quiz' && currentIdx === 0 && !answered) startQuiz();
+}
+
+// ═══════════════ NOTES TOGGLE ═══════════════
+function toggleTopic(el) {
+  el.classList.toggle('open');
+  const body = el.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ═══════════════ QUIZ ═══════════════
+function getTopics() {
+  const ts = [...new Set(QUESTIONS.map(q => q.topic))];
+  return ts;
+}
+
+function buildFilters() {
+  const wrap = document.getElementById('quiz-filters');
+  wrap.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'filter-btn active';
+  all.textContent = '全部（' + QUESTIONS.length + '）';
+  all.onclick = () => setFilter('all', all);
+  wrap.appendChild(all);
+  const topicLabels = {
+    'dont/duquel': 'dont/duquel',
+    'ce/celui': 'ce/celui qui',
+    'passé simple': 'Passé Simple',
+    'subjonctif': 'Subjonctif',
+    'quelque/quel que': 'quelque/quel que',
+    'si conditions': 'Si 条件句',
+    'connectors': '🆕 结果/时间连词',
+    'adjective': '形容词配合',
+    'participe passé': '过去分词配合'
+  };
+  getTopics().forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    const cnt = QUESTIONS.filter(q => q.topic === t).length;
+    btn.textContent = (topicLabels[t] || t) + '（' + cnt + '）';
+    btn.onclick = () => setFilter(t, btn);
+    wrap.appendChild(btn);
+  });
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  startQuiz();
+}
+
+function startQuiz() {
+  filteredQs = currentFilter === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === currentFilter);
+  filteredQs = shuffle(filteredQs);
+  currentIdx = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('quiz-area').style.display = '';
+  document.getElementById('result-panel').classList.remove('show');
+  renderQuestion();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = filteredQs[currentIdx];
+  const pct = (currentIdx / filteredQs.length) * 100;
+  document.getElementById('q-prog-fill').style.width = pct + '%';
+  document.getElementById('q-prog-lbl').textContent = currentIdx + ' / ' + filteredQs.length;
+  document.getElementById('q-tag-lbl').textContent = q.tag;
+  document.getElementById('q-num-lbl').textContent = '第 ' + (currentIdx + 1) + ' / ' + filteredQs.length + ' 题';
+
+  const txt = q.text.replace(/______/g, '<span class="q-blank">______</span>');
+  document.getElementById('q-text').innerHTML = txt;
+
+  const letters = ['A','B','C','D'];
+  const optsEl = document.getElementById('q-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + opt + '</span>';
+    btn.onclick = () => selectAnswer(i);
+    btn.id = 'opt-' + i;
+    optsEl.appendChild(btn);
+  });
+
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'q-feedback';
+  fb.innerHTML = '';
+  document.getElementById('btn-next').className = 'btn-next';
+  document.getElementById('btn-next').textContent = currentIdx < filteredQs.length - 1 ? '下一题 →' : '查看结果 🎉';
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = filteredQs[currentIdx];
+  const isCorrect = idx === q.ans;
+  if (isCorrect) score++;
+
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  document.getElementById('opt-' + idx).classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) document.getElementById('opt-' + q.ans).classList.add('correct');
+
+  const fb = document.getElementById('q-feedback');
+  fb.innerHTML = (isCorrect ? '✅ <strong>正确！</strong> ' : '❌ <strong>错误。</strong> ') + q.exp;
+  fb.className = 'q-feedback show ' + (isCorrect ? 'fb-ok' : 'fb-err');
+
+  if (!isCorrect) saveError(q);
+
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function skipQ() {
+  if (!answered) {
+    // mark as skipped (not added to errors)
+    nextQ();
+  }
+}
+
+function nextQ() {
+  currentIdx++;
+  if (currentIdx >= filteredQs.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const panel = document.getElementById('result-panel');
+  panel.classList.add('show');
+
+  const total = filteredQs.length;
+  const pct = Math.round(score / total * 100);
+  const circle = document.getElementById('result-circle');
+  const colors = pct >= 80 ? ['#f0fdf4','#16a34a'] : pct >= 60 ? ['#eff6ff','#0055A4'] : pct >= 40 ? ['#fef3c7','#d97706'] : ['#fee2e2','#dc2626'];
+  circle.style.background = colors[0];
+  circle.style.color = colors[1];
+  circle.style.border = '4px solid ' + colors[1];
+  document.getElementById('r-score').textContent = score;
+  document.getElementById('r-total').textContent = '/ ' + total;
+
+  const msg = pct >= 80 ? ['非常棒！','掌握得很好，继续保持！'] : pct >= 60 ? ['表现不错！','大部分答对了，再打磨细节！'] : pct >= 40 ? ['继续努力！','有基础了，再多看语法笔记！'] : ['需要加油！','多看笔记再来练习吧～'];
+  document.getElementById('r-title').textContent = msg[0];
+  document.getElementById('r-sub').textContent = '得分：' + score + ' / ' + total + '（' + pct + '%）— ' + msg[1];
+
+  saveHistory(score, total, pct);
+  updateDash();
+}
+
+// ═══════════════ ERROR BOOK ═══════════════
+function getErrors() {
+  try { return JSON.parse(localStorage.getItem(STORAGE.errors) || '{}'); } catch { return {}; }
+}
+
+function saveError(q) {
+  const errors = getErrors();
+  if (!errors[q.id]) {
+    errors[q.id] = { id: q.id, topic: q.topic, tag: q.tag, text: q.text, opts: q.opts, ans: q.ans, exp: q.exp, count: 0 };
+  }
+  errors[q.id].count++;
+  errors[q.id].lastWrong = new Date().toLocaleString('zh-CN');
+  localStorage.setItem(STORAGE.errors, JSON.stringify(errors));
+}
+
+function renderErrorBook() {
+  const errors = getErrors();
+  const keys = Object.keys(errors);
+  const wrap = document.getElementById('error-book-content');
+
+  if (keys.length === 0) {
+    wrap.innerHTML = '<div class="err-empty"><div style="font-size:3rem;margin-bottom:12px">🎉</div><div>错题本是空的，继续加油！</div></div>';
+    return;
+  }
+
+  const grouped = {};
+  keys.forEach(k => {
+    const e = errors[k];
+    if (!grouped[e.topic]) grouped[e.topic] = [];
+    grouped[e.topic].push(e);
+  });
+
+  const topicLabels = {
+    'dont/duquel': '关系代词 dont / duquel',
+    'ce/celui': 'ce qui / ce que / celui qui',
+    'passé simple': 'Passé Simple',
+    'subjonctif': 'Subjonctif 虚拟式',
+    'quelque/quel que': 'quelque / quel que / quoi que',
+    'si conditions': 'Si 条件句',
+    'connectors': '结果/时间/条件连词',
+    'adjective': '形容词配合',
+    'participe passé': '过去分词配合'
+  };
+
+  let html = '';
+  Object.keys(grouped).forEach(topic => {
+    const items = grouped[topic];
+    const letters = ['A','B','C','D'];
+    html += '<div class="err-topic-group">';
+    html += '<div class="err-topic-title">' + (topicLabels[topic] || topic) + '<span class="err-count-badge">' + items.length + ' 题</span></div>';
+    items.forEach(e => {
+      const correctOpt = e.opts[e.ans];
+      const txt = e.text.replace(/______/g, '<u>' + correctOpt + '</u>');
+      html += `<div class="err-item">
+        <div class="err-q">${txt}</div>
+        <div class="err-ans">✅ 正确答案：${letters[e.ans]}. ${correctOpt}</div>
+        <div class="err-exp">${e.exp}</div>
+        <div style="font-size:.75rem;color:var(--gray);margin-top:6px">错误 ${e.count} 次 · 最近：${e.lastWrong}</div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  html += `<button class="btn-clear-err" onclick="clearErrors()">🗑 清空错题本</button>`;
+  wrap.innerHTML = html;
+}
+
+function clearErrors() {
+  if (confirm('确认清空所有错题？')) {
+    localStorage.removeItem(STORAGE.errors);
+    renderErrorBook();
+    updateDash();
+  }
+}
+
+// ═══════════════ HISTORY ═══════════════
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem(STORAGE.history) || '[]'); } catch { return []; }
+}
+
+function saveHistory(score, total, pct) {
+  const h = getHistory();
+  h.unshift({ date: new Date().toLocaleString('zh-CN'), score, total, pct, filter: currentFilter });
+  if (h.length > 100) h.pop();
+  localStorage.setItem(STORAGE.history, JSON.stringify(h));
+}
+
+function renderHistory() {
+  const h = getHistory();
+  const el = document.getElementById('history-list');
+  if (h.length === 0) {
+    el.innerHTML = '<div class="hist-empty">还没有答题记录，去练习题完成一次测验吧！</div>';
+    return;
+  }
+  const topicLabels = {'all':'全部题目','dont/duquel':'dont/duquel','ce/celui':'ce/celui qui','passé simple':'Passé Simple','subjonctif':'Subjonctif','quelque/quel que':'quelque/quel que','si conditions':'Si 条件句','connectors':'连词专项','adjective':'形容词','participe passé':'过去分词'};
+  el.innerHTML = h.map(r => {
+    const cls = r.pct >= 80 ? 'pct-s' : r.pct >= 60 ? 'pct-b' : r.pct >= 40 ? 'pct-c' : 'pct-d';
+    return `<div class="hist-item">
+      <div>
+        <div class="hist-date">${r.date} · ${topicLabels[r.filter] || r.filter}</div>
+        <div class="hist-score">${r.score} / ${r.total} 题正确</div>
+      </div>
+      <div class="hist-pct ${cls}">${r.pct}%</div>
+    </div>`;
+  }).join('') + '<button class="btn-clr-hist" onclick="clearHistory()">🗑 清空记录</button>';
+}
+
+function clearHistory() {
+  if (confirm('确认清空所有答题记录？')) {
+    localStorage.removeItem(STORAGE.history);
+    renderHistory();
+    updateDash();
+  }
+}
+
+// ═══════════════ DASHBOARD ═══════════════
+function updateDash() {
+  const h = getHistory();
+  const errors = getErrors();
+  document.getElementById('dash-sessions').textContent = h.length;
+  document.getElementById('dash-errors').textContent = Object.keys(errors).length;
+  if (h.length > 0) {
+    const best = Math.max(...h.map(r => r.pct));
+    document.getElementById('dash-bestpct').textContent = best + '%';
+  }
+}
+
+// ═══════════════ INIT ═══════════════
+buildFilters();
+updateDash();
+</script>
+</body>
+</html>
